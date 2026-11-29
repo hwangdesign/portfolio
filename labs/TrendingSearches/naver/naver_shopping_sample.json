@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T11:15:30.314Z",
+  "updatedAt": "2026-11-29T11:22:29.936Z",
   "items": [
     {
       "ranking": "1",
@@ -15,23 +15,23 @@
     },
     {
       "ranking": "4",
-      "keyword": "자켓"
-    },
-    {
-      "ranking": "5",
       "keyword": "맨투맨"
     },
     {
-      "ranking": "6",
+      "ranking": "5",
       "keyword": "청바지"
     },
     {
+      "ranking": "6",
+      "keyword": "자켓"
+    },
+    {
       "ranking": "7",
-      "keyword": "결혼선물"
+      "keyword": "뉴발란스"
     },
     {
       "ranking": "8",
-      "keyword": "뉴발란스"
+      "keyword": "스커트"
     },
     {
       "ranking": "9",
@@ -39,7 +39,7 @@
     },
     {
       "ranking": "10",
-      "keyword": "스커트"
+      "keyword": "결혼선물"
     }
   ]
 }
