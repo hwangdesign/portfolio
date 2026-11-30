@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-11-29T11:22:29.936Z",
+  "updatedAt": "2026-11-30T12:48:57.722Z",
   "items": [
     {
       "ranking": "1",
-      "keyword": "니트"
-    },
-    {
-      "ranking": "2",
       "keyword": "원피스"
     },
     {
+      "ranking": "2",
+      "keyword": "니트"
+    },
+    {
       "ranking": "3",
-      "keyword": "후드티"
+      "keyword": "뉴발란스"
     },
     {
       "ranking": "4",
-      "keyword": "맨투맨"
+      "keyword": "자켓"
     },
     {
       "ranking": "5",
@@ -23,11 +23,11 @@
     },
     {
       "ranking": "6",
-      "keyword": "자켓"
+      "keyword": "후드티"
     },
     {
       "ranking": "7",
-      "keyword": "뉴발란스"
+      "keyword": "셔츠"
     },
     {
       "ranking": "8",
@@ -35,11 +35,11 @@
     },
     {
       "ranking": "9",
-      "keyword": "셔츠"
+      "keyword": "결혼선물"
     },
     {
       "ranking": "10",
-      "keyword": "결혼선물"
+      "keyword": "맨투맨"
     }
   ]
 }
