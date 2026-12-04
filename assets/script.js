@@ -17,7 +17,7 @@ function renderSharedLayout() {
     const isIndexPath = lastSegment === '' || lastSegment === 'index.html';
     const baseHref = isIndexPath ? '' : '../index.html';
     const navTargets = ['about', 'works', 'labs'];
-    const navLabelMap = { art: 'Artposters' };
+    const navLabelMap = {};
     const navLinksHtml = navTargets.map(section => {
         const hrefValue = isIndexPath ? `#${section}` : `${baseHref}#${section}`;
         const label = navLabelMap[section] || section.charAt(0).toUpperCase() + section.slice(1);
@@ -122,190 +122,7 @@ renderSharedLayout();
 })();
 
 /**
- * Art 섹션: art/data/exhibition.json 기반 9:16 썸네일 그리드 + 라이트박스 팝업
- * - 썸네일 클릭 시 페이지 이동 없이 팝업으로 원본 이미지 확대
- * - 팝업: ESC/배경 클릭/닫기 버튼으로 닫기, ←/→ 키·버튼·스와이프로 이전/다음
- */
-(function initArtGrid() {
-    const grid = document.getElementById('artGrid');
-    if (!grid) return;
-
-    function resolvePath(p) {
-        if (!p) return '';
-        return /^(https?:)?\/\//.test(p) ? p : 'art/' + p.replace(/^\.?\//, '');
-    }
-
-    fetch('art/data/exhibition.json')
-        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-        .then(function (data) {
-            const works = (Array.isArray(data.works) ? data.works : [])
-                .filter(function (w) { return w && (w.image || w.thumbnail); })
-                .map(function (w) {
-                    return {
-                        title: w.title || 'Untitled',
-                        date: w.date || '',
-                        description: w.description || '',
-                        thumb: resolvePath(w.thumbnail || w.image),
-                        full: resolvePath(w.image || w.thumbnail)
-                    };
-                });
-            if (!works.length) return;
-
-            const lightbox = createArtLightbox(works);
-
-            works.forEach(function (work, index) {
-                const a = document.createElement('a');
-                a.className = 'portfolio-item art-item';
-                a.href = work.full;
-                a.setAttribute('aria-label', work.title + ' 크게 보기');
-                const thumb = document.createElement('div');
-                thumb.className = 'portfolio-thumbnail';
-                const img = document.createElement('img');
-                img.src = work.thumb;
-                img.alt = work.title;
-                img.loading = 'lazy';
-                img.decoding = 'async';
-                img.onerror = function () { thumb.classList.add('is-broken'); img.remove(); };
-                thumb.appendChild(img);
-                a.appendChild(thumb);
-                a.addEventListener('click', function (e) {
-                    // 새 탭 열기(⌘/Ctrl/Shift/휠 클릭)는 브라우저 기본 동작 유지
-                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-                    e.preventDefault();
-                    lightbox.open(index, a);
-                });
-                grid.appendChild(a);
-            });
-        })
-        .catch(function () {});
-
-    function createArtLightbox(works) {
-        const multi = works.length > 1;
-        const el = document.createElement('div');
-        el.className = 'art-lightbox';
-        el.setAttribute('role', 'dialog');
-        el.setAttribute('aria-modal', 'true');
-        el.setAttribute('aria-label', '아트 이미지 크게 보기');
-        el.setAttribute('aria-hidden', 'true');
-        el.innerHTML =
-            '<button type="button" class="art-lightbox__close" aria-label="닫기">' +
-                '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>' +
-            '</button>' +
-            (multi
-                ? '<button type="button" class="art-lightbox__nav art-lightbox__nav--prev" aria-label="이전 작품">' +
-                      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 16.59 10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>' +
-                  '</button>' +
-                  '<button type="button" class="art-lightbox__nav art-lightbox__nav--next" aria-label="다음 작품">' +
-                      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>' +
-                  '</button>'
-                : '') +
-            '<figure class="art-lightbox__figure">' +
-                '<img class="art-lightbox__img" alt="">' +
-                '<figcaption class="art-lightbox__caption">' +
-                    '<span class="art-lightbox__title"></span>' +
-                    '<span class="art-lightbox__date"></span>' +
-                    (multi ? '<span class="art-lightbox__count"></span>' : '') +
-                '</figcaption>' +
-            '</figure>';
-        document.body.appendChild(el);
-
-        const img = el.querySelector('.art-lightbox__img');
-        const titleEl = el.querySelector('.art-lightbox__title');
-        const dateEl = el.querySelector('.art-lightbox__date');
-        const countEl = el.querySelector('.art-lightbox__count');
-        const closeBtn = el.querySelector('.art-lightbox__close');
-        let current = 0;
-        let returnFocus = null;
-
-        function show(index) {
-            current = (index + works.length) % works.length;
-            const w = works[current];
-            el.classList.add('is-loading');
-            img.onload = function () { el.classList.remove('is-loading'); };
-            img.onerror = function () { el.classList.remove('is-loading'); };
-            img.src = w.full;
-            img.alt = w.title;
-            titleEl.textContent = w.title;
-            dateEl.textContent = w.date ? '(' + w.date + ')' : '';
-            if (countEl) countEl.textContent = (current + 1) + ' / ' + works.length;
-            // 이웃 이미지 미리 로드
-            if (multi) {
-                [current + 1, current - 1].forEach(function (i) {
-                    new Image().src = works[(i + works.length) % works.length].full;
-                });
-            }
-        }
-
-        function open(index, trigger) {
-            returnFocus = trigger || document.activeElement;
-            show(index);
-            el.classList.add('is-open');
-            el.setAttribute('aria-hidden', 'false');
-            document.documentElement.style.overflow = 'hidden';
-            document.body.style.overflow = 'hidden';
-            document.addEventListener('keydown', onKey);
-            closeBtn.focus({ preventScroll: true });
-        }
-
-        function close() {
-            el.classList.remove('is-open');
-            el.setAttribute('aria-hidden', 'true');
-            document.documentElement.style.overflow = '';
-            document.body.style.overflow = '';
-            document.removeEventListener('keydown', onKey);
-            if (returnFocus && returnFocus.focus) returnFocus.focus({ preventScroll: true });
-        }
-
-        function onKey(e) {
-            if (e.key === 'Escape') close();
-            else if (multi && e.key === 'ArrowRight') show(current + 1);
-            else if (multi && e.key === 'ArrowLeft') show(current - 1);
-            else if (e.key === 'Tab') {
-                // 포커스를 팝업 안에 가둠
-                const focusables = el.querySelectorAll('button');
-                const first = focusables[0];
-                const last = focusables[focusables.length - 1];
-                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-            }
-        }
-
-        closeBtn.addEventListener('click', close);
-        if (multi) {
-            el.querySelector('.art-lightbox__nav--prev').addEventListener('click', function () { show(current - 1); });
-            el.querySelector('.art-lightbox__nav--next').addEventListener('click', function () { show(current + 1); });
-        }
-        // 배경(이미지/버튼 외 영역) 클릭 시 닫기
-        el.addEventListener('click', function (e) {
-            if (e.target === el || e.target.classList.contains('art-lightbox__figure')) close();
-        });
-
-        // 모바일 스와이프: 좌우 = 이전/다음, 아래로 = 닫기
-        let startX = 0, startY = 0, tracking = false;
-        el.addEventListener('touchstart', function (e) {
-            if (e.touches.length !== 1) { tracking = false; return; }
-            tracking = true;
-            startX = e.touches[0].clientX;
-            startY = e.touches[0].clientY;
-        }, { passive: true });
-        el.addEventListener('touchend', function (e) {
-            if (!tracking) return;
-            tracking = false;
-            const dx = e.changedTouches[0].clientX - startX;
-            const dy = e.changedTouches[0].clientY - startY;
-            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
-                if (multi) show(current + (dx < 0 ? 1 : -1));
-            } else if (dy > 80 && Math.abs(dy) > Math.abs(dx)) {
-                close();
-            }
-        }, { passive: true });
-
-        return { open: open, close: close };
-    }
-})();
-
-/**
- * GA4 고객 동선 추적: 포트폴리오/랩/아트/CTA 클릭 시 select_content 이벤트 전송
+ * GA4 고객 동선 추적: 포트폴리오/랩/CTA 클릭 시 select_content 이벤트 전송
  */
 (function initGA4FlowTracking() {
     function sendGA4Event(eventName, params) {
@@ -320,7 +137,7 @@ renderSharedLayout();
         var titleEl = link.querySelector('.portfolio-title, .section-title');
         var label = titleEl ? (titleEl.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 100) : link.textContent.trim().slice(0, 100);
         if (link.classList.contains('portfolio-item')) {
-            var section = link.closest('#portfolioGrid') ? 'works' : link.closest('#labsGrid') ? 'labs' : link.closest('.art-grid') ? 'art' : 'portfolio';
+            var section = link.closest('#portfolioGrid') ? 'works' : link.closest('#labsGrid') ? 'labs' : 'portfolio';
             sendGA4Event('select_content', { content_type: section, content_id: href, content_name: label || href });
         } else if (link.classList.contains('btn-cta')) {
             sendGA4Event('click_cta', { link_url: link.href, link_text: label || link.textContent.trim().slice(0, 80) });
