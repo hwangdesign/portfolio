@@ -1314,19 +1314,171 @@ body.portfolio-floating-inactive .portfolio-view-toggle {
     transform: scale(1.05);
 }
 
-/* Art: Labs와 동일한 그리드 구조, 카드는 썸네일만·이미지 원본 비율 */
+/* Art: 너비는 Works/Labs 가이드 유지, 높이는 이미지 원본 비율대로 (클릭 시 라이트박스 팝업) */
+.portfolio-grid.art-grid {
+    align-items: start;
+}
 .art-grid .portfolio-info {
     display: none;
 }
-.art-grid .portfolio-thumbnail {
-    padding-bottom: 0;
+.art-grid .portfolio-thumbnail,
+.art-grid .portfolio-thumbnail.is-broken {
     height: auto;
+    padding-bottom: 0;
+    cursor: zoom-in;
 }
 .art-grid .portfolio-thumbnail img {
     position: relative;
+    display: block;
     width: 100%;
     height: auto;
-    object-fit: none;
+    object-fit: initial;
+}
+.art-grid .portfolio-thumbnail.is-broken {
+    aspect-ratio: 3 / 2;
+}
+.art-grid .portfolio-thumbnail.is-broken::before {
+    content: 'image';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-small);
+    color: var(--text-tertiary-color);
+}
+.art-grid .portfolio-item:focus-visible {
+    outline: 2px solid var(--yellow-color);
+    outline-offset: 4px;
+}
+
+/* Art 라이트박스 팝업 (테마와 무관하게 어두운 배경) */
+.art-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.92);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+    -webkit-tap-highlight-color: transparent;
+}
+.art-lightbox.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease, visibility 0s;
+}
+.art-lightbox__figure {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    padding: 64px 88px 72px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+.art-lightbox__img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100% - 40px);
+    min-height: 0;
+    object-fit: contain;
+    transform: scale(0.96);
+    transition: transform 0.3s ease, opacity 0.2s ease;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+.art-lightbox.is-open .art-lightbox__img {
+    transform: scale(1);
+}
+.art-lightbox.is-loading .art-lightbox__img {
+    opacity: 0.3;
+}
+.art-lightbox__caption {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    color: #ffffff;
+    font-size: var(--font-size-small);
+    line-height: 1.4;
+    text-align: center;
+}
+.art-lightbox__date,
+.art-lightbox__count {
+    color: rgba(255, 255, 255, 0.5);
+}
+.art-lightbox__count {
+    margin-left: 8px;
+    font-variant-numeric: tabular-nums;
+}
+.art-lightbox__close,
+.art-lightbox__nav {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.art-lightbox__close:hover,
+.art-lightbox__nav:hover,
+.art-lightbox__close:focus-visible,
+.art-lightbox__nav:focus-visible {
+    opacity: 1;
+    background: var(--yellow-color);
+    color: #000000;
+    outline: none;
+}
+.art-lightbox__close svg,
+.art-lightbox__nav svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+}
+.art-lightbox__close {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    right: 12px;
+}
+.art-lightbox__nav {
+    top: 50%;
+    transform: translateY(-50%);
+}
+.art-lightbox__nav--prev { left: 16px; }
+.art-lightbox__nav--next { right: 16px; }
+
+@media (max-width: 768px) {
+    .art-lightbox__figure {
+        padding: 64px 12px calc(56px + env(safe-area-inset-bottom, 0px));
+    }
+    /* 모바일은 스와이프 위주, 화살표는 하단 좌우로 */
+    .art-lightbox__nav {
+        top: auto;
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        transform: none;
+    }
+    .art-lightbox__nav--prev { left: 8px; }
+    .art-lightbox__nav--next { right: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .art-lightbox,
+    .art-lightbox__img {
+        transition: none;
+    }
 }
 
 .portfolio-info {
