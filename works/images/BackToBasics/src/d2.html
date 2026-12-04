@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;900&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .poster { position: relative; width: 1080px; height: 607px; overflow: hidden; background: #FFFFFF; color: #0A0A0A; font-family: 'Inter', sans-serif; }
+  .grain { position: absolute; inset: -20%; filter: url(#grain); opacity: 0.04; mix-blend-mode: multiply; pointer-events: none; z-index: 9; }
+  .art { position: absolute; inset: 0; }
+  .lab { position: absolute; margin: 0; text-align: center; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; transform: translateX(-50%); }
+  .lab span { display: block; font-size: 11px; color: rgba(10,10,10,0.6); }
+  .credit { position: absolute; bottom: 14px; left: 54px; margin: 0; font-family: monospace; font-size: 15px; letter-spacing: -0.05em; color: #0A0A0A; opacity: 0.55; z-index: 5; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="grain">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0"/>
+  </filter>
+</svg>
+<div class="poster">
+  <div class="grain"></div>
+  <svg class="art" id="art" viewBox="0 0 1080 607">
+    <defs>
+      <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#FFFFFF"/><circle cx="5" cy="5" r="2.4" fill="#0A0A0A"/></pattern>
+      <pattern id="kdots" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#18FFFF"/><circle cx="5" cy="5" r="2.4" fill="#0A0A0A"/></pattern>
+      <pattern id="stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#FFFFFF"/><rect width="9" height="3.5" fill="#8C9293"/></pattern>
+      <pattern id="kstripes" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#FFFFFF"/><rect width="10" height="4" fill="#18FFFF"/></pattern>
+    </defs>
+    <g id="tubes" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+    <g id="letters" font-family="Inter" font-weight="900" font-size="104" fill="#0A0A0A"></g>
+  </svg>
+  <p class="lab" style="left:200px; top:22px;">Reference<span>Step 01</span></p>
+  <p class="lab" style="left:540px; top:22px;">Knowledge<span>Step 02</span></p>
+  <p class="lab" style="left:880px; top:22px;">Outline<span>Step 03</span></p>
+  <p class="lab" style="left:880px; top:530px;">Draft<span>Step 04</span></p>
+  <p class="lab" style="left:640px; top:530px;">QA<span>Step 05</span></p>
+  <p class="lab" style="left:400px; top:530px;">Final<span>Step 06</span></p>
+</div>
+<script>
+  // A005 방식: 검정 테두리 관 + 패턴 채움이 얽혀 흐르는 파이프라인. 직각 경로를 둥근 모서리로 변환
+  const R = 30;
+  function path(pts) {
+    let d = `M ${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [px, py] = pts[i - 1], [cx, cy] = pts[i], [nx, ny] = pts[i + 1];
+      const ax = cx + Math.sign(px - cx) * R, ay = cy + Math.sign(py - cy) * R;
+      const bx = cx + Math.sign(nx - cx) * R, by = cy + Math.sign(ny - cy) * R;
+      d += ` L ${ax} ${ay} Q ${cx} ${cy} ${bx} ${by}`;
+    }
+    const e = pts[pts.length - 1];
+    return d + ` L ${e[0]} ${e[1]}`;
+  }
+  const tubes = [
+    ['#E3E5E8',        [[150,120],[150,300],[270,300],[270,420],[150,420],[150,480]]],
+    ['url(#stripes)',  [[90,180],[390,180],[390,360],[510,360],[510,480]]],
+    ['#18FFFF',        [[210,480],[450,480],[450,240],[630,240],[630,120]]],
+    ['url(#kdots)',    [[330,120],[330,420],[690,420],[690,180],[870,180],[870,300]]],
+    ['url(#dots)',     [[570,480],[570,300],[810,300],[810,450],[990,450]]],
+    ['url(#kstripes)', [[750,120],[990,120],[990,360],[930,360]]],
+    ['#FFFFFF',        [[510,240],[510,120],[390,120]]],
+    ['#E3E5E8',        [[750,480],[750,360],[930,360],[930,240],[810,240]]],
+    ['url(#kstripes)', [[90,360],[210,360],[210,240],[90,240]]],
+    ['#18FFFF',        [[870,480],[870,420],[990,420],[990,300]]],
+  ];
+  const g = document.getElementById('tubes');
+  tubes.forEach(([fill, pts]) => {
+    const d = path(pts), e = pts[pts.length - 1];
+    g.insertAdjacentHTML('beforeend',
+      `<path d="${d}" stroke="#0A0A0A" stroke-width="44"/><path d="${d}" stroke="${fill}" stroke-width="36"/>` +
+      `<circle cx="${e[0]}" cy="${e[1]}" r="8" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="3.5"/>`);
+  });
+  // 흩어진 큰 글자 PIPELINE
+  const letters = [['P',105,230],['I',365,215],['P',560,200],['E',780,215],['L',190,450],['I',490,440],['N',640,455],['E',905,510]];
+  document.getElementById('letters').innerHTML = letters.map(([c,x,y]) => `<text x="${x}" y="${y}">${c}</text>`).join('');
+</script>
+</body>
+</html>

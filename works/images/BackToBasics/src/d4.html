@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;900&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .poster { position: relative; width: 1080px; height: 607px; overflow: hidden; background: #FFFFFF; color: #0A0A0A; font-family: 'Inter', sans-serif; }
+  .grain { position: absolute; inset: -20%; filter: url(#grain); opacity: 0.04; mix-blend-mode: multiply; pointer-events: none; z-index: 9; }
+  .a { position: absolute; margin: 0; }
+  .mono { font-family: monospace; font-size: 13px; line-height: 1.25; letter-spacing: -0.02em; white-space: nowrap; }
+  .blk { background: #0A0A0A; }
+  .chk { background: repeating-conic-gradient(#0A0A0A 0 25%, #FFFFFF 0 50%) 0 0 / 14px 14px; }
+  .key { background: #18FFFF; }
+  .gray { background: #E3E5E8; }
+  /* A038 방식: 위에서 내려오는 키 컬러 기둥, 곱하기 혼합 */
+  .pillar { position: absolute; left: 318px; top: 0; width: 52px; height: 186px; background: #18FFFF; mix-blend-mode: multiply; z-index: 3; }
+  .num { font-weight: 900; font-size: 112px; line-height: 1; letter-spacing: -0.02em; color: #E3E5E8; }
+  .lab { font-weight: 700; font-size: 15px; line-height: 1.2; letter-spacing: -0.01em; }
+  .tick { position: absolute; left: 1034px; width: 16px; height: 4px; background: #0A0A0A; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="grain">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0"/>
+  </filter>
+</svg>
+
+<div class="poster">
+  <div class="grain"></div>
+
+  <!-- 상단 블록 묶음 + 키 컬러 기둥 -->
+  <p class="a mono" style="left:60px; top:42px;">BEYOND ARTICLE — 1 SOURCE / N FORMATS</p>
+  <div class="a blk" style="left:60px; top:62px; width:200px; height:72px;"></div>
+  <div class="a chk" style="left:260px; top:62px; width:168px; height:72px;"></div>
+  <div class="a blk" style="left:260px; top:134px; width:168px; height:44px;"></div>
+  <div class="a blk" style="left:260px; top:178px; width:104px; height:8px;"></div>
+  <div class="pillar"></div>
+
+  <p class="a mono" style="left:520px; top:62px; font-size:30px; letter-spacing:-0.04em;">100/100</p>
+  <p class="a mono" style="left:520px; top:102px; width:132px; text-align:right; font-size:13px;">ARTICLE/<br>MULTI_CHANNEL</p>
+  <p class="a mono" style="left:760px; top:56px; font-size:18px;">+</p>
+  <p class="a" style="left:742px; top:96px; font-weight:900; font-size:80px; line-height:1; color:#E3E5E8;">+</p>
+  <div class="a gray" style="left:860px; top:150px; width:110px; height:3px;"></div>
+  <p class="a mono" style="left:952px; top:130px; font-size:16px;">+</p>
+  <div class="a key" style="left:1074px; top:0; width:6px; height:520px;"></div>
+
+  <div class="a blk" style="left:60px; top:236px; width:200px; height:5px;"></div>
+  <p class="a mono" style="left:60px; top:246px; width:200px; text-align:right; font-size:10px;">[ WEB → CARD → REEL → POSTER ]</p>
+  <div class="a blk" style="left:470px; top:212px; width:18px; height:4px;"></div>
+
+  <!-- 카드: 카드뉴스 / 릴스 / 아트 포스터 / 소스(키 컬러) -->
+  <p class="a num" style="left:56px; top:270px;">C</p>
+  <p class="a lab" style="left:60px; top:392px;">Card news<br>Carousel<br>—<br>instagram, 10 slides</p>
+  <p class="a num" style="left:286px; top:270px;">R</p>
+  <p class="a lab" style="left:290px; top:392px;">Reels<br>Motion<br>—<br>short-form video</p>
+  <p class="a num" style="left:516px; top:270px;">P</p>
+  <p class="a lab" style="left:520px; top:392px;">Art poster<br>Visual<br>—<br>one concept, one image</p>
+
+  <div class="a key" style="left:760px; top:262px; width:240px; height:7px;"></div>
+  <div class="a key" style="left:760px; top:273px; width:240px; height:208px;"></div>
+  <div class="a blk" style="left:984px; top:264px; width:6px; height:3px;"></div>
+  <p class="a num" style="left:760px; top:282px; width:226px; text-align:right; color:#0A0A0A; opacity:0.12;">01</p>
+  <div class="a blk" style="left:774px; top:322px; width:18px; height:5px;"></div>
+  <div class="a blk" style="left:774px; top:400px; width:18px; height:5px;"></div>
+  <div class="a chk" style="left:794px; top:400px; width:12px; height:5px; background-size:4px 4px;"></div>
+  <p class="a lab" style="left:760px; top:392px; width:226px; text-align:right;">Source<br>Knowledge card<br>—<br>one article first</p>
+  <div class="a" style="left:774px; top:466px; width:212px; height:5px; background:rgba(10,10,10,0.08);"></div>
+
+  <!-- 발행 경로 막대 -->
+  <div class="a blk" style="left:60px; top:512px; width:36px; height:3px;"></div>
+  <p class="a" style="left:60px; top:519px; font-weight:900; font-size:42px; line-height:1.05; letter-spacing:-0.01em;">Post</p>
+  <p class="a mono" style="left:200px; top:513px;">AUTO_POST</p>
+  <div class="a blk" style="left:290px; top:515px; width:64px; height:12px;"></div>
+  <div class="a blk" style="left:290px; top:515px; width:710px; height:4px;"></div>
+  <div class="a chk" style="left:358px; top:522px; width:12px; height:5px; background-size:4px 4px;"></div>
+  <p class="a mono" style="left:800px; top:534px; width:200px; text-align:right; font-size:10px;">[ DAILY 08:00 / ×100 ]</p>
+  <div class="a gray" style="left:200px; top:560px; width:180px; height:12px;"></div>
+  <div class="a chk" style="left:362px; top:566px; width:12px; height:6px; background-size:4px 4px;"></div>
+  <p class="a mono" style="left:400px; top:558px;">01 &gt;&gt; NEXT CHANNEL</p>
+  <div class="a blk" style="left:640px; top:560px; width:16px; height:12px;"></div>
+
+  <!-- 오른쪽 눈금 -->
+  <div class="tick" style="top:62px;"></div><div class="tick" style="top:80px;"></div>
+  <p class="a mono" style="left:1012px; top:150px; font-size:9px;">1.</p><div class="tick" style="top:154px;"></div>
+  <div class="tick" style="top:236px; width:8px; left:1042px;"></div>
+  <p class="a mono" style="left:1012px; top:270px; font-size:9px;">C</p><div class="tick" style="top:274px; width:8px; left:1042px;"></div>
+  <p class="a mono" style="left:1012px; top:360px; font-size:9px;">R</p><div class="tick" style="top:364px;"></div>
+  <div class="tick" style="top:400px;"></div>
+  <p class="a mono" style="left:1012px; top:512px; font-size:9px;">N.</p><div class="tick" style="top:516px;"></div>
+</div>
+</body>
+</html>

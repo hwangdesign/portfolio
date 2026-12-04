@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .poster { position: relative; width: 1080px; height: 607px; overflow: hidden; background: #FFFFFF; color: #0A0A0A; }
+  .grain { position: absolute; inset: -20%; filter: url(#grain); opacity: 0.04; mix-blend-mode: multiply; pointer-events: none; z-index: 5; }
+  .layer { position: absolute; inset: 0; }
+  .layer-letters { z-index: 1; } .layer-strikes { z-index: 2; }
+  .cell { position: absolute; width: 112px; height: 170px; display: flex; align-items: center; justify-content: center; }
+  .glyph { display: inline-block; font-family: 'Inter', sans-serif; font-weight: 900; font-size: 118px; line-height: 1; color: #0A0A0A; }
+  .bar { position: absolute; left: 50%; top: 50%; width: 1em; height: 0.1em; background: #18FFFF; font-size: 118px; }
+  .credit { position: absolute; bottom: 22px; left: 54px; margin: 0; font-family: monospace; font-size: 17px; letter-spacing: -0.05em; color: #0A0A0A; opacity: 0.55; z-index: 5; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="grain">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0"/>
+  </filter>
+</svg>
+<div class="poster">
+  <div class="grain"></div>
+  <div class="layer layer-letters" id="L"></div>
+  <div class="layer layer-strikes" id="S"></div>
+</div>
+<script>
+  // KNOWLEDGE / UNIT — A001 방식: 회전한 글자 + 키 컬러 취소선. UNIT의 U만 취소선 없음(남는 하나의 단위)
+  const rows = [
+    { text: 'KNOWLEDGE', top: 70,  rot: [-18,14,-9,23,-26,11,-15,20,-22], bar: [-68,48,-5,63,-42,15,-58,35,70] },
+    { text: 'UNIT',      top: 300, rot: [7,-12,18,-27],                    bar: [null,52,-62,25] },
+  ];
+  const L = document.getElementById('L'), S = document.getElementById('S'), W = 112;
+  rows.forEach(r => {
+    const start = (1080 - r.text.length * W) / 2;
+    [...r.text].forEach((ch, i) => {
+      const x = start + i * W;
+      L.insertAdjacentHTML('beforeend', `<div class="cell" style="left:${x}px; top:${r.top}px;"><span class="glyph" style="transform:rotate(${r.rot[i]}deg);">${ch}</span></div>`);
+      if (r.bar[i] !== null) S.insertAdjacentHTML('beforeend', `<div class="cell" style="left:${x}px; top:${r.top}px;"><div class="bar" style="transform:translate(-50%,-50%) rotate(${r.bar[i]}deg);"></div></div>`);
+    });
+  });
+</script>
+</body>
+</html>
