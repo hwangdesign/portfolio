@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T11:25:33.137Z",
+  "updatedAt": "2026-12-06T11:16:48.710Z",
   "items": [
     {
       "ranking": "1",
@@ -15,23 +15,23 @@
     },
     {
       "ranking": "4",
-      "keyword": "뉴발란스"
-    },
-    {
-      "ranking": "5",
       "keyword": "후드티"
     },
     {
-      "ranking": "6",
+      "ranking": "5",
       "keyword": "셔츠"
     },
     {
+      "ranking": "6",
+      "keyword": "결혼선물"
+    },
+    {
       "ranking": "7",
-      "keyword": "청바지"
+      "keyword": "골프웨어"
     },
     {
       "ranking": "8",
-      "keyword": "결혼선물"
+      "keyword": "청바지"
     },
     {
       "ranking": "9",
@@ -39,7 +39,7 @@
     },
     {
       "ranking": "10",
-      "keyword": "맨투맨"
+      "keyword": "뉴발란스"
     }
   ]
 }
