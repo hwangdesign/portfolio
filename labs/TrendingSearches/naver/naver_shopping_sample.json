@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T17:35:35.124Z",
+  "updatedAt": "2026-12-11T18:56:25.586Z",
   "items": [
     {
       "ranking": "1",
@@ -23,15 +23,15 @@
     },
     {
       "ranking": "6",
-      "keyword": "골프웨어"
-    },
-    {
-      "ranking": "7",
       "keyword": "청바지"
     },
     {
-      "ranking": "8",
+      "ranking": "7",
       "keyword": "스커트"
+    },
+    {
+      "ranking": "8",
+      "keyword": "골프웨어"
     },
     {
       "ranking": "9",
@@ -39,7 +39,7 @@
     },
     {
       "ranking": "10",
-      "keyword": "뉴발란스"
+      "keyword": "블라우스"
     }
   ]
 }
