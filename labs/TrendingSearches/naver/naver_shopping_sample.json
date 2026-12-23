@@ -1,29 +1,29 @@
 {
-  "updatedAt": "2026-12-22T09:46:02.832Z",
+  "updatedAt": "2026-12-23T09:28:32.365Z",
   "items": [
     {
       "ranking": "1",
-      "keyword": "니트"
-    },
-    {
-      "ranking": "2",
-      "keyword": "후드티"
-    },
-    {
-      "ranking": "3",
       "keyword": "원피스"
     },
     {
-      "ranking": "4",
-      "keyword": "맨투맨"
+      "ranking": "2",
+      "keyword": "니트"
     },
     {
-      "ranking": "5",
+      "ranking": "3",
+      "keyword": "후드티"
+    },
+    {
+      "ranking": "4",
       "keyword": "자켓"
     },
     {
-      "ranking": "6",
+      "ranking": "5",
       "keyword": "셔츠"
+    },
+    {
+      "ranking": "6",
+      "keyword": "맨투맨"
     },
     {
       "ranking": "7",
@@ -39,7 +39,7 @@
     },
     {
       "ranking": "10",
-      "keyword": "블라우스"
+      "keyword": "골프웨어"
     }
   ]
 }
