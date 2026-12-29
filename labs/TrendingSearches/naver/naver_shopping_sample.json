@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-28T10:44:20.272Z",
+  "updatedAt": "2026-12-29T10:20:31.310Z",
   "items": [
     {
       "ranking": "1",
-      "keyword": "니트"
+      "keyword": "원피스"
     },
     {
       "ranking": "2",
-      "keyword": "원피스"
+      "keyword": "니트"
     },
     {
       "ranking": "3",
@@ -19,19 +19,19 @@
     },
     {
       "ranking": "5",
-      "keyword": "맨투맨"
-    },
-    {
-      "ranking": "6",
       "keyword": "골프웨어"
     },
     {
+      "ranking": "6",
+      "keyword": "청바지"
+    },
+    {
       "ranking": "7",
-      "keyword": "셔츠"
+      "keyword": "맨투맨"
     },
     {
       "ranking": "8",
-      "keyword": "청바지"
+      "keyword": "셔츠"
     },
     {
       "ranking": "9",
@@ -39,7 +39,7 @@
     },
     {
       "ranking": "10",
-      "keyword": "결혼선물"
+      "keyword": "스커트"
     }
   ]
 }
