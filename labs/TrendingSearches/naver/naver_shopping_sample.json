@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T10:34:11.361Z",
+  "updatedAt": "2027-01-02T09:49:59.987Z",
   "items": [
     {
       "ranking": "1",
@@ -19,11 +19,11 @@
     },
     {
       "ranking": "5",
-      "keyword": "맨투맨"
+      "keyword": "셔츠"
     },
     {
       "ranking": "6",
-      "keyword": "셔츠"
+      "keyword": "맨투맨"
     },
     {
       "ranking": "7",
@@ -31,15 +31,15 @@
     },
     {
       "ranking": "8",
-      "keyword": "스커트"
+      "keyword": "뉴발란스"
     },
     {
       "ranking": "9",
-      "keyword": "골프웨어"
+      "keyword": "스커트"
     },
     {
       "ranking": "10",
-      "keyword": "뉴발란스"
+      "keyword": "골프웨어"
     }
   ]
 }
